@@ -1,0 +1,37 @@
+{
+  "name": "nordiclaunch-ai",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "video:studio": "remotion studio remotion/index.ts",
+    "video:render": "remotion render remotion/index.ts NordicLaunchDemo docs/nordiclaunch-demo.mp4",
+    "video:thumbnail": "remotion still remotion/index.ts NordicLaunchThumbnail docs/nordiclaunch-thumbnail.png"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "latest",
+    "@dnd-kit/utilities": "latest",
+    "lucide-react": "latest",
+    "next": "latest",
+    "openai": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@remotion/cli": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "remotion": "latest",
+    "typescript": "5.9.3",
+    "vitest": "latest"
+  },
+  "overrides": {
+    "postcss": "8.5.10"
+  }
+}
