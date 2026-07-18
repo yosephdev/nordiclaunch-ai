@@ -77,9 +77,9 @@ No account, payment, or social connection is required.
 
 ### URLs to add before submission
 
-- Live demo: `[ADD DEPLOYED URL]`
+- Live demo: `https://nordiclaunch-ai.vercel.app/`
 - Repository: `https://github.com/yosephdev/nordiclaunch-ai`
-- YouTube demo: `[UPLOAD docs/nordiclaunch-demo.mp4 AND ADD URL]`
+- YouTube demo: `https://www.youtube.com/watch?v=MBX1yDLxz2M`
 - Codex feedback session ID: `019f73b1-8b67-7f31-9926-79388178e5aa`
 
 ### Suggested submission tags

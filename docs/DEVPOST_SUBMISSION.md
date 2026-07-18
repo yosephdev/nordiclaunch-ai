@@ -89,7 +89,7 @@ No account or payment is required.
 
 ## Submission checklist
 
-- Demo URL: `[ADD URL]`
+- Demo URL: `https://nordiclaunch-ai.vercel.app/`
 - Repository URL: `https://github.com/yosephdev/nordiclaunch-ai`
 - YouTube video: `https://www.youtube.com/watch?v=MBX1yDLxz2M`
 - Codex `/feedback` Session ID: `019f73b1-8b67-7f31-9926-79388178e5aa`
