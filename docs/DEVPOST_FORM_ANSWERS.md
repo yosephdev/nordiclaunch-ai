@@ -80,7 +80,7 @@ No account, payment, or social connection is required.
 - Live demo: `[ADD DEPLOYED URL]`
 - Repository: `https://github.com/yosephdev/nordiclaunch-ai`
 - YouTube demo: `[UPLOAD docs/nordiclaunch-demo.mp4 AND ADD URL]`
-- Codex feedback session ID: `[RUN /feedback AND ADD ID]`
+- Codex feedback session ID: `019f73b1-8b67-7f31-9926-79388178e5aa`
 
 ### Suggested submission tags
 
