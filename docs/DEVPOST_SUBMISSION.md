@@ -63,10 +63,11 @@ The second challenge was reliability. Judges should not be blocked by a private 
 - GPT‑5.6 at the center of the runtime experience
 - Five meaningfully different platform narratives from one campaign strategy
 - Market adaptation that goes beyond literal translation
+- A side-by-side market comparison that makes cultural choices judgeable
 - A transparent claim critic with safer language
 - Strict structured output and schema-valid fallback
 - Production build, automated tests, and browser-level QA
-- A visual calendar and post rationale drawer that make the result actionable
+- A two-week calendar with manual post creation, persistent copy editing, drag-to-reschedule, post approval, and campaign sign-off
 
 ## What we learned
 
@@ -89,6 +90,6 @@ No account or payment is required.
 ## Submission checklist
 
 - Demo URL: `[ADD URL]`
-- Repository URL: `[ADD URL]`
-- YouTube video: `[ADD URL]`
+- Repository URL: `https://github.com/yosephdev/nordiclaunch-ai`
+- YouTube video: `https://www.youtube.com/watch?v=MBX1yDLxz2M`
 - Codex `/feedback` Session ID: `[ADD SESSION ID]`

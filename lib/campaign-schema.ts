@@ -42,7 +42,7 @@ const postSchema = z.object({
   rationale: z.string(),
   hashtags: z.array(z.string()).max(8),
   visualDirection: z.string(),
-  status: z.enum(["Ready", "Review"]),
+  status: z.enum(["Ready", "Review", "Approved"]),
   score: z.number().int().min(0).max(100),
 });
 

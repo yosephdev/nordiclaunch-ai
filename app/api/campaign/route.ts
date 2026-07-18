@@ -94,6 +94,38 @@ export async function POST(request: Request) {
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown OpenAI error";
     console.error("campaign_generation_failed", { message });
+
+    const apiError = error instanceof OpenAI.APIError ? error : null;
+    const isQuotaError = apiError?.status === 429 && (
+      apiError.code === "insufficient_quota" ||
+      message.toLowerCase().includes("quota") ||
+      message.toLowerCase().includes("billing")
+    );
+
+    if (isQuotaError) {
+      return NextResponse.json(
+        {
+          error: "API_QUOTA_EXCEEDED",
+          message: "The API key was accepted, but its OpenAI API project has no available quota. Add API billing or credits, then try the live agent again.",
+          action: {
+            label: "Open API billing",
+            href: "https://platform.openai.com/settings/organization/billing/overview",
+          },
+        },
+        { status: 429 },
+      );
+    }
+
+    if (apiError?.status === 401) {
+      return NextResponse.json(
+        {
+          error: "INVALID_API_KEY",
+          message: "The OpenAI API key was rejected. Replace OPENAI_API_KEY in .env.local and restart the development server.",
+        },
+        { status: 401 },
+      );
+    }
+
     return NextResponse.json(
       { error: "GENERATION_FAILED", message: "The live campaign run failed. Try again or use demo mode." },
       { status: 502 },

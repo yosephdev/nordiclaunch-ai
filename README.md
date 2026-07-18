@@ -35,12 +35,13 @@ NordicLaunch starts from product truth. It makes the strategic decisions visible
 - Multi-stage campaign-agent loading experience
 - GPT‑5.6 Responses API with strict Zod Structured Outputs
 - Defensible brand voice and audience insight
-- Swedish, Danish, and Norwegian market adaptations
+- Swedish, Danish, and Norwegian market adaptations with a three-market comparison view
 - Environmental/local-origin claim critic with safer alternatives
 - Separate Instagram, LinkedIn, Pinterest, X, and Threads narratives
 - Cultural-fit, platform-fit, and claim-safety evaluator scores
-- Visual week calendar with drag-to-reschedule interactions
-- Detailed post drawer explaining the agent's platform rationale
+- Two-week visual calendar with drag-to-reschedule and manual post creation
+- Editable post drawer with persistent copy changes, review state, and individual approval
+- Campaign-wide approval with visible ready/review/approved counts
 - Browser persistence via `localStorage`
 - Deterministic, schema-valid demo engine when no API key is configured
 - Responsive interface and keyboard-visible focus states
@@ -106,7 +107,7 @@ npm test
 npm run build
 ```
 
-The tests verify brief validation, unsafe/empty input rejection, demo/live schema parity, platform uniqueness, and the presence of a human-review outcome.
+The tests verify brief validation, unsafe/empty input rejection, demo/live schema parity, platform uniqueness, copy edits, manual post creation, individual approval, and campaign-wide approval.
 
 ## Judge test path
 
@@ -114,9 +115,9 @@ The tests verify brief validation, unsafe/empty input rejection, demo/live schem
 2. Select a tone and click **Build my Nordic launch**.
 3. Inspect the audience truth, brand voice, Nordic signals, and claim warnings.
 4. Switch SE/DK/NO in Market Adaptation.
-5. Open a calendar card to see the platform-specific rationale and visual direction.
-6. Drag a card to another day and refresh to confirm persistence.
-7. Click **New campaign** to try another product brief.
+5. Compare all three markets, then open a calendar card to edit and approve its copy.
+6. Add a post in week two, drag it to another day, and approve the full campaign.
+7. Refresh to confirm persistence, then click **New campaign** to try another brief.
 
 No login, payment, or third-party social account is required for evaluation.
 
@@ -181,4 +182,4 @@ The hackathon build becomes the intelligence/composer layer of the Swedish-first
 
 ## License
 
-MIT © 2026 Yoseph
+MIT © 2026 Yoseph Berhane Gebremedhin
