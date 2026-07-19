@@ -76,6 +76,14 @@ flowchart LR
 
 OpenAI currently recommends GPT‑5.6 for production API use and supports Structured Outputs through the Responses API. See the [official model documentation](https://developers.openai.com/api/docs/models/gpt-5.6-sol).
 
+## How I used Codex
+
+I used Codex as an engineering collaborator throughout Build Week. It accelerated the project by helping me narrow a broad nine-platform SaaS concept into a focused, judgeable product; define the strict `Campaign` contract; implement the Next.js workspace and Responses API route; diagnose SDK and build issues; add contract tests; and verify the final browser interactions and demo render.
+
+I made the key product decisions: enter the Work & Productivity track, make Nordic campaign judgment the differentiator, expose claim risks and platform rationales, avoid pretending to publish to social networks, and include a clearly labeled deterministic demo path for reliable judging.
+
+Codex contributed to product shaping, implementation, debugging, testing, and presentation. GPT‑5.6 contributes at runtime as the campaign strategist, Nordic market adapter, platform-native writer, and claim critic. Together they enabled the final experience, while the product direction and tradeoffs remained my decisions.
+
 ## Run locally
 
 Requirements:

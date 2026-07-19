@@ -31,7 +31,7 @@ const scenes = [
   ["04-markets.mp3", "Here I compare the market versions. Sweden leads with calm local provenance, Denmark with an effortless coffee ritual, and Norway with quality proof."],
   ["05-calendar.mp3", "Next I review the five platform posts. Instagram builds the ritual, LinkedIn tells the founder story, and each card can be opened or dragged to reschedule."],
   ["06-critic.mp3", "Before approval, I open Claim Watch. It flags unsupported sustainability language and gives me a safer alternative."],
-  ["07-close.mp3", "That's the flow: one brief, three markets, five stories, built with Codex and GPT-5.6."],
+  ["07-close.mp3", "Codex helped me build and test NordicLaunch. GPT-5.6 powers its strategy, localization, and claim checks."],
 ];
 
 const client = new OpenAI({apiKey: process.env.OPENAI_API_KEY});

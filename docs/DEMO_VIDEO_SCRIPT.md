@@ -12,7 +12,7 @@ The Remotion demo runs for 72 seconds. Its narration is split into seven clips s
 | 0:25–0:38 | Compare markets | “Here I compare the market versions. Sweden leads with calm local provenance, Denmark with an effortless coffee ritual, and Norway with quality proof.” |
 | 0:38–0:52 | Review and schedule | “Next I review the five platform posts. Instagram builds the ritual, LinkedIn tells the founder story, and each card can be opened or dragged to reschedule.” |
 | 0:52–1:02 | Check claims | “Before approval, I open Claim Watch. It flags unsupported sustainability language and gives me a safer alternative.” |
-| 1:02–1:12 | Result | “That’s the flow: one brief, three markets, five stories, built with Codex and GPT‑5.6.” |
+| 1:02–1:12 | Build explanation | “Codex helped me build and test NordicLaunch. GPT‑5.6 powers its strategy, localization, and claim checks.” |
 
 ## Generate the voice clips
 
