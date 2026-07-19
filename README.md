@@ -13,7 +13,7 @@ The repository includes a narrated 72-second Remotion demo and a matching 3:2 pr
 - [`docs/nordiclaunch-demo.mp4`](docs/nordiclaunch-demo.mp4)
 - [`docs/nordiclaunch-thumbnail.png`](docs/nordiclaunch-thumbnail.png)
 
-Synthetic narration is included and disclosed in the video. An OpenAI text-to-speech generator is provided for producing a more natural replacement. To regenerate the voice clips or edit the video locally:
+A guided male narration is included and disclosed as synthetic in the video. An OpenAI text-to-speech generator is provided for producing a more natural replacement. To regenerate the voice clips or edit the video locally:
 
 ```bash
 npm run voiceover:generate

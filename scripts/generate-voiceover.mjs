@@ -25,13 +25,13 @@ if (!process.env.OPENAI_API_KEY) {
 }
 
 const scenes = [
-  ["01-problem.mp3", "Launching in a new market takes more than translation. It takes local judgment."],
-  ["02-brief.mp3", "NordicLaunch starts with verified product facts, audience, market, and objective, so every campaign decision has a reliable foundation."],
-  ["03-workflow.mp3", "GPT-5.6 finds the audience tension, adapts the Nordic voice, challenges risky claims, and returns one structured, validated campaign."],
-  ["04-markets.mp3", "One product truth becomes three distinct market expressions: calm provenance for Sweden, effortless ritual for Denmark, and quality-first language for Norway."],
-  ["05-calendar.mp3", "The strategy then becomes five platform-native stories, each with its own role, rationale, and place on a drag-and-drop launch calendar."],
-  ["06-critic.mp3", "Before publishing, the critic flags unsupported sustainability claims, asks for evidence, and suggests safer language the brand can defend."],
-  ["07-close.mp3", "One product truth. Three Nordic markets. Five native stories. Built with Codex and GPT-5.6. NordicLaunch: launch locally, and sound like you belong."],
+  ["01-problem.mp3", "Let me show you how NordicLaunch turns one product brief into a complete Nordic campaign."],
+  ["02-brief.mp3", "I start with the product truth, audience, launch market, and objective. Then I click Build my Nordic launch."],
+  ["03-workflow.mp3", "Now GPT-5.6 reads the brief, finds the audience tension, adapts the voice, checks risky claims, and assigns each platform a role."],
+  ["04-markets.mp3", "Here I compare the market versions. Sweden leads with calm local provenance, Denmark with an effortless coffee ritual, and Norway with quality proof."],
+  ["05-calendar.mp3", "Next I review the five platform posts. Instagram builds the ritual, LinkedIn tells the founder story, and each card can be opened or dragged to reschedule."],
+  ["06-critic.mp3", "Before approval, I check Claim Watch. It flags unsupported sustainability language, explains the risk, and gives me a safer alternative."],
+  ["07-close.mp3", "That's the complete flow: one verified brief, three Nordic markets, five platform-ready stories, and a campaign calendar built with Codex and GPT-5.6."],
 ];
 
 const client = new OpenAI({apiKey: process.env.OPENAI_API_KEY});
@@ -39,11 +39,12 @@ const outputDirectory = resolve(root, "public", "voiceover");
 mkdirSync(outputDirectory, {recursive: true});
 
 const model = process.env.OPENAI_TTS_MODEL || "gpt-4o-mini-tts";
-const voice = process.env.OPENAI_TTS_VOICE || "marin";
+const voice = process.env.OPENAI_TTS_VOICE || "cedar";
 const instructions = [
-  "Speak as a warm, assured product narrator in neutral international English.",
-  "Use calm Nordic restraint, crisp diction, and a natural conversational pace.",
-  "Avoid salesy enthusiasm, dramatic acting, and background sounds.",
+  "Speak as a confident male founder giving a live product demonstration in neutral international English.",
+  "Sound conversational and action-oriented, as if you are pointing to each step on screen.",
+  "Use calm Nordic restraint, crisp diction, and short natural pauses between actions.",
+  "Avoid sounding like an advertisement, audiobook, or detached script reading.",
   "Pronounce NordicLaunch as Nordic Launch and GPT-5.6 as G P T five point six.",
 ].join(" ");
 
