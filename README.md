@@ -8,20 +8,21 @@ NordicLaunch AI turns a verified founder brief into a culturally adapted launch 
 
 ## Demo video
 
-The repository includes a 72-second, caption-led Remotion demo and a matching 3:2 Devpost thumbnail:
+The repository includes a narrated 72-second Remotion demo and a matching 3:2 project thumbnail:
 
 - [`docs/nordiclaunch-demo.mp4`](docs/nordiclaunch-demo.mp4)
 - [`docs/nordiclaunch-thumbnail.png`](docs/nordiclaunch-thumbnail.png)
 
-Reproduce or edit them locally:
+Synthetic narration is included and disclosed in the video. An OpenAI text-to-speech generator is provided for producing a more natural replacement. To regenerate the voice clips or edit the video locally:
 
 ```bash
+npm run voiceover:generate
 npm run video:studio
 npm run video:render
 npm run video:thumbnail
 ```
 
-The video is implemented entirely in React under [`remotion/`](remotion/), without copyrighted music or external stock assets.
+The video is implemented entirely in React under [`remotion/`](remotion/), without copyrighted music or external stock assets. The scene-aligned narration and recording notes live in [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md).
 
 ## Why it exists
 
@@ -121,23 +122,6 @@ The tests verify brief validation, unsafe/empty input rejection, demo/live schem
 
 No login, payment, or third-party social account is required for evaluation.
 
-## How Codex accelerated the build
-
-The project was created during OpenAI Build Week in a single primary Codex task. Codex was used as an active engineering collaborator for:
-
-- turning a broad nine-network SaaS specification into a contest-sized vertical slice;
-- verifying current GPT‑5.6 and Responses API capabilities against official documentation;
-- defining the campaign domain and strict structured-output contract;
-- implementing the Next.js product, interaction system, API route, responsive visual design, and tests;
-- compiling against the installed OpenAI SDK types instead of guessing the API surface;
-- catching and fixing package/API incompatibilities through production builds;
-- launching the app and performing browser-level visual and interaction QA;
-- preparing the Devpost submission narrative and timed demo script.
-
-The founder retained the key product decisions: keep the real Swedish SaaS strategy, reposition it as a Nordic campaign-intelligence agent, prioritize visible judgment over connector breadth, and preserve a path from hackathon prototype to commercial product.
-
-See [`docs/CODEX_BUILD_LOG.md`](docs/CODEX_BUILD_LOG.md) for the hackathon work boundary and implementation evidence. The Devpost submission will also include the required `/feedback` Codex Session ID from this task.
-
 ## Design decisions
 
 - **No fake social publishing:** the contest slice stops at approval/scheduling rather than simulating successful third-party posts.
@@ -163,8 +147,6 @@ lib/
   demo-campaign.ts             deterministic contract-valid judge path
   campaign-schema.test.ts
 docs/
-  CODEX_BUILD_LOG.md
-  DEVPOST_SUBMISSION.md
   DEMO_VIDEO_SCRIPT.md
   campaign-brief.png
   campaign-workspace.png
@@ -174,11 +156,15 @@ remotion/
   index.ts                     Remotion entry point
   root.tsx                     video and thumbnail compositions
   video.tsx                    seven-scene animated product story
+scripts/
+  generate-voiceover.mjs      scene-aligned OpenAI narration generator
+public/voiceover/
+  *.mp3                       generated narration clips
 ```
 
 ## Production path after Build Week
 
-The hackathon build becomes the intelligence/composer layer of the Swedish-first social SaaS. Next milestones are authenticated workspaces, PostgreSQL persistence, reliable scheduled jobs, approved social OAuth adapters, customer brand memory, real analytics, and Swedish payments. The full CTO blueprint is available alongside the project as `PROJECT_PLAN_SWEDISH_SOCIAL_SAAS.md`.
+The hackathon build becomes the intelligence/composer layer of the Swedish-first social SaaS. Next milestones are authenticated workspaces, PostgreSQL persistence, reliable scheduled jobs, approved social OAuth adapters, customer brand memory, real analytics, and Swedish payments.
 
 ## License
 

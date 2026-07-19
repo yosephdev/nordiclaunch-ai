@@ -1,5 +1,5 @@
 import type {CSSProperties, ReactNode} from "react";
-import {AbsoluteFill, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
+import {AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame} from "remotion";
 
 const C = {ink:"#102b24", dark:"#081d18", forest:"#17483b", lime:"#cfff57", cream:"#f3efe6", white:"#fff", muted:"#687771", coral:"#ff8e72", blue:"#8fc8ff"};
 const font = "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif";
@@ -80,10 +80,21 @@ const Critic = () => {
   </div></Shell>;
 };
 
-const Outro = () => {const frame=useCurrentFrame();return <Shell><Brand/><div style={{margin:"auto 0",textAlign:"center",...enter(frame,4)}}><div style={{fontSize:90,fontWeight:920,lineHeight:1.01,letterSpacing:-5}}>Launch locally.<br/><span style={{color:C.lime}}>Sound like you belong.</span></div><div style={{fontSize:30,color:"#bfd0ca",marginTop:35}}>NordicLaunch AI • Built with Codex + GPT‑5.6</div><div style={{display:"inline-flex",marginTop:48,background:C.lime,color:C.ink,padding:"21px 33px",borderRadius:18,fontSize:23,fontWeight:880}}>From product truth to Nordic campaign →</div></div></Shell>};
+const Outro = () => {const frame=useCurrentFrame();return <Shell><Brand/><div style={{margin:"auto 0",textAlign:"center",...enter(frame,4)}}><div style={{fontSize:90,fontWeight:920,lineHeight:1.01,letterSpacing:-5}}>Launch locally.<br/><span style={{color:C.lime}}>Sound like you belong.</span></div><div style={{fontSize:30,color:"#bfd0ca",marginTop:35}}>NordicLaunch AI • Built with Codex + GPT‑5.6</div><div style={{display:"inline-flex",marginTop:48,background:C.lime,color:C.ink,padding:"21px 33px",borderRadius:18,fontSize:23,fontWeight:880}}>From product truth to Nordic campaign →</div><div style={{fontSize:16,color:"#8da39b",marginTop:34}}>Synthetic narration</div></div></Shell>};
+
+const voiceover = [
+  [0, 150, "01-problem.mp3"],
+  [150, 270, "02-brief.mp3"],
+  [420, 330, "03-workflow.mp3"],
+  [750, 390, "04-markets.mp3"],
+  [1140, 420, "05-calendar.mp3"],
+  [1560, 300, "06-critic.mp3"],
+  [1860, 300, "07-close.mp3"],
+] as const;
 
 export const NordicLaunchDemo=()=> <AbsoluteFill style={{background:C.ink}}>
   <Sequence from={0} durationInFrames={150}><Hook/></Sequence><Sequence from={150} durationInFrames={270}><Brief/></Sequence><Sequence from={420} durationInFrames={330}><Thinking/></Sequence><Sequence from={750} durationInFrames={390}><Markets/></Sequence><Sequence from={1140} durationInFrames={420}><Calendar/></Sequence><Sequence from={1560} durationInFrames={300}><Critic/></Sequence><Sequence from={1860} durationInFrames={300}><Outro/></Sequence>
+  {voiceover.map(([from, durationInFrames, filename]) => <Sequence key={filename} from={from} durationInFrames={durationInFrames}><Audio src={staticFile(`voiceover/${filename}`)} volume={0.92}/></Sequence>)}
 </AbsoluteFill>;
 
 export const NordicLaunchThumbnail=()=> <AbsoluteFill style={{fontFamily:font,color:C.white,padding:84,background:`radial-gradient(circle at 82% 18%,#2b725d 0,${C.ink} 45%,${C.dark} 100%)`}}><Brand/><div style={{display:"grid",gridTemplateColumns:"1.08fr .92fr",gap:65,alignItems:"center",flex:1}}><div><div style={{fontSize:79,fontWeight:920,lineHeight:1.01,letterSpacing:-4.5}}>Launch locally.<br/><span style={{color:C.lime}}>Sound like you belong.</span></div><div style={{fontSize:27,color:"#bfd0ca",lineHeight:1.4,marginTop:28}}>Autonomous Nordic campaign studio<br/>powered by GPT‑5.6</div></div><div style={{background:C.white,color:C.ink,padding:28,borderRadius:29,boxShadow:"0 30px 80px rgba(0,0,0,.3)",transform:"rotate(2deg)"}}><div style={{fontSize:17,fontWeight:900,color:C.muted,textTransform:"uppercase",letterSpacing:1.3}}>Campaign ready</div>{[["SE","Sweden",C.lime],["DK","Denmark","#ffb86b"],["NO","Norway",C.blue]].map(([code,market,accent])=><div key={code} style={{display:"flex",gap:17,alignItems:"center",background:"#f1f4ef",borderRadius:17,padding:16,marginTop:14}}><div style={{width:50,height:50,borderRadius:14,display:"grid",placeItems:"center",background:accent,fontWeight:900}}>{code}</div><div><div style={{fontSize:20,fontWeight:850}}>{market}</div><div style={{fontSize:14,color:C.muted}}>Culturally adapted</div></div><div style={{marginLeft:"auto",color:"#31825c",fontSize:24}}>✓</div></div>)}<div style={{marginTop:17,background:C.forest,color:C.white,padding:16,borderRadius:15,textAlign:"center",fontSize:18,fontWeight:850}}>5 platform-native posts ready</div></div></div></AbsoluteFill>;

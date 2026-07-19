@@ -1,80 +1,26 @@
-# Demo Video Script — target 2:35
+# Demo narration
 
-The submission must remain under three minutes. Record at 1440p or 1080p, hide bookmarks and notifications, use browser zoom that keeps the full workspace legible, and do not use copyrighted music.
+The Remotion demo runs for 72 seconds. Its narration is split into seven clips so each line stays synchronized when scenes are edited or re-rendered.
 
-## 0:00–0:12 — Problem and promise
+## Scene script
 
-**Screen:** Campaign brief, slow cursor movement over the product truth.
+| Time | Scene | Narration |
+| --- | --- | --- |
+| 0:00–0:05 | Problem | “Launching in a new market takes more than translation. It takes local judgment.” |
+| 0:05–0:14 | Brief | “NordicLaunch starts with verified product facts, audience, market, and objective, so every campaign decision has a reliable foundation.” |
+| 0:14–0:25 | Workflow | “GPT‑5.6 finds the audience tension, adapts the Nordic voice, challenges risky claims, and returns one structured, validated campaign.” |
+| 0:25–0:38 | Markets | “One product truth becomes three distinct market expressions: calm provenance for Sweden, effortless ritual for Denmark, and quality-first language for Norway.” |
+| 0:38–0:52 | Calendar | “The strategy then becomes five platform-native stories, each with its own role, rationale, and place on a drag-and-drop launch calendar.” |
+| 0:52–1:02 | Critic | “Before publishing, the critic flags unsupported sustainability claims, asks for evidence, and suggests safer language the brand can defend.” |
+| 1:02–1:12 | Close | “One product truth. Three Nordic markets. Five native stories. Built with Codex and GPT‑5.6. NordicLaunch: launch locally, and sound like you belong.” |
 
-**Voice:**
+## Generate the voice clips
 
-“Launching in a new market is not a translation problem. It is a judgment problem. NordicLaunch turns one verified product brief into a culturally credible Nordic campaign.”
+1. Add `OPENAI_API_KEY` to `.env.local`, `.env`, or your shell environment.
+2. Run `npm run voiceover:generate`.
+3. Preview the result with `npm run video:studio`.
+4. Render the narrated video with `npm run video:render`.
 
-## 0:12–0:32 — Brief
+The included clips make the video renderable immediately. The generator replaces them with OpenAI narration using `gpt-4o-mini-tts` and the `marin` voice by default. Set `OPENAI_TTS_MODEL` or `OPENAI_TTS_VOICE` to override either value. Generated clips are written to `public/voiceover/` and are included automatically by Remotion.
 
-**Screen:** Highlight Norrsken Oat, Swedish market, audience, Warm tone.
-
-**Voice:**
-
-“I give the agent the facts, the audience, the objective and the market. Facts matter here: the system is instructed never to invent certifications, results or environmental benefits.”
-
-Click **Build my Nordic launch**.
-
-## 0:32–0:48 — Visible agent workflow
-
-**Screen:** Loading stages animate.
-
-**Voice:**
-
-“GPT‑5.6 first finds the audience tension and Nordic cultural cues. It then adapts five platform narratives, challenges the claims, and scores the result.”
-
-## 0:48–1:20 — Strategy and claim critic
-
-**Screen:** Campaign Ready workspace. Point to Audience Truth, Voice, Nordic Signals, and Claim Watch.
-
-**Voice:**
-
-“Instead of jumping directly to captions, it shows the strategy. For this product, the audience responds to local detail and everyday ritual—not another vague promise to save the planet. The critic catches ‘sustainable’ as an unsupported broad claim and recommends specific, verifiable language.”
-
-## 1:20–1:39 — Market adaptation
-
-**Screen:** Switch SE → DK → NO.
-
-**Voice:**
-
-“These are not literal translations. Sweden gets calm local provenance. Denmark emphasizes effortless café ritual without explaining hygge to Danes. Norway moves quality proof ahead of lifestyle language.”
-
-## 1:39–2:06 — Platform-native calendar
-
-**Screen:** Calendar. Open LinkedIn or Pinterest card, reveal rationale; close and drag the card.
-
-**Voice:**
-
-“The same campaign becomes five native expressions. LinkedIn gets a founder and product-development story. Pinterest gets saveable utility. Threads starts a conversation. Every card explains why it fits, and the team can drag it to reschedule.”
-
-## 2:06–2:27 — Technical implementation and Codex
-
-**Screen:** Briefly show repository split-screen: API route, Zod schema, test output, then return to product.
-
-**Voice:**
-
-“I built NordicLaunch with Codex in one primary session. The runtime uses the GPT‑5.6 Responses API, medium reasoning and strict Zod Structured Outputs. Codex helped define the product, implement it, compile against the installed SDK, fix integration issues, run the tests, and perform browser QA.”
-
-## 2:27–2:35 — Close
-
-**Screen:** Full campaign workspace and product name.
-
-**Voice:**
-
-“One product truth. Three markets. Five native stories. This is NordicLaunch AI.”
-
-## Recording checklist
-
-- [ ] Keep final video below 2:50
-- [ ] Public YouTube upload
-- [ ] Clear voice audio
-- [ ] Show working generation, not only slides
-- [ ] Mention both Codex and GPT‑5.6 aloud
-- [ ] Show the real repository briefly
-- [ ] Avoid third-party logos and copyrighted music
-- [ ] Confirm small text remains readable at 1080p
+The closing frame identifies the narration as synthetic. Keep that disclosure in any published edit.

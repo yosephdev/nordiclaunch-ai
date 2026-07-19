@@ -8,6 +8,7 @@
     "start": "next start",
     "test": "vitest run",
     "test:watch": "vitest",
+    "voiceover:generate": "node scripts/generate-voiceover.mjs",
     "video:studio": "remotion studio remotion/index.ts",
     "video:render": "remotion render remotion/index.ts NordicLaunchDemo docs/nordiclaunch-demo.mp4",
     "video:thumbnail": "remotion still remotion/index.ts NordicLaunchThumbnail docs/nordiclaunch-thumbnail.png"
