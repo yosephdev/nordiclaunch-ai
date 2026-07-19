@@ -25,13 +25,13 @@ if (!process.env.OPENAI_API_KEY) {
 }
 
 const scenes = [
-  ["01-problem.mp3", "Let me show you how NordicLaunch turns one product brief into a complete Nordic campaign."],
+  ["01-problem.mp3", "Let me show you how NordicLaunch builds a complete Nordic campaign."],
   ["02-brief.mp3", "I start with the product truth, audience, launch market, and objective. Then I click Build my Nordic launch."],
   ["03-workflow.mp3", "Now GPT-5.6 reads the brief, finds the audience tension, adapts the voice, checks risky claims, and assigns each platform a role."],
   ["04-markets.mp3", "Here I compare the market versions. Sweden leads with calm local provenance, Denmark with an effortless coffee ritual, and Norway with quality proof."],
   ["05-calendar.mp3", "Next I review the five platform posts. Instagram builds the ritual, LinkedIn tells the founder story, and each card can be opened or dragged to reschedule."],
-  ["06-critic.mp3", "Before approval, I check Claim Watch. It flags unsupported sustainability language, explains the risk, and gives me a safer alternative."],
-  ["07-close.mp3", "That's the complete flow: one verified brief, three Nordic markets, five platform-ready stories, and a campaign calendar built with Codex and GPT-5.6."],
+  ["06-critic.mp3", "Before approval, I open Claim Watch. It flags unsupported sustainability language and gives me a safer alternative."],
+  ["07-close.mp3", "That's the flow: one brief, three markets, five stories, built with Codex and GPT-5.6."],
 ];
 
 const client = new OpenAI({apiKey: process.env.OPENAI_API_KEY});
@@ -43,7 +43,7 @@ const voice = process.env.OPENAI_TTS_VOICE || "cedar";
 const instructions = [
   "Speak as a confident male founder giving a live product demonstration in neutral international English.",
   "Sound conversational and action-oriented, as if you are pointing to each step on screen.",
-  "Use calm Nordic restraint, crisp diction, and short natural pauses between actions.",
+  "Use an unhurried pace, calm Nordic restraint, crisp diction, and natural pauses between actions.",
   "Avoid sounding like an advertisement, audiobook, or detached script reading.",
   "Pronounce NordicLaunch as Nordic Launch and GPT-5.6 as G P T five point six.",
 ].join(" ");
@@ -55,7 +55,7 @@ for (const [filename, input] of scenes) {
     input,
     instructions,
     response_format: "mp3",
-    speed: 1,
+    speed: 0.88,
   });
 
   writeFileSync(resolve(outputDirectory, filename), Buffer.from(await response.arrayBuffer()));
